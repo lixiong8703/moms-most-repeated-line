@@ -58,6 +58,14 @@
  *   ("Hello? Are you eating? You sound thin.") is a real mom's spoken
  *   rhythm, and "your father already ate your share" re-reads the whole
  *   line — she is urging you home for soup that is already gone.
+ * R4 re-check of the final (see TOURNAMENT.md, "决赛裁决加固说明"):
+ *   criterion 2 decides before criterion 4 — #2's spoken call-opening
+ *   rhythm (greeting question, concern question, diagnosis) against
+ *   #17's all-caps text read aloud as shouting; the brief itself files
+ *   all-caps texting under criterion 4's detail inventory, not
+ *   criterion 2's rhythm. Criterion 4 is 3 details (#17) vs 2 (#2), a
+ *   one-detail gap, not "much more", so it does not override the
+ *   criterion 2 decision. Champion unchanged.
  *
  * CHAMPION (entry): #2
  * RUNNER-UP:        #17 — "CALL WHEN YOU LAND. NO, TEXTING IS NOT CALLING.
@@ -69,6 +77,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY: string =
+  "Hello? Are you eating? You sound thin. Come home, I made soup, your father already ate your share.";
+
+// R4 revision: pin the entry byte-for-byte to the tournament champion.
+// The anchor gates below guard the line's parts; this pin guards the whole
+// line, so a future edit cannot silently swap the champion while keeping
+// the anchors. The champion text itself is unchanged (98 chars, 18 words).
+const CHAMPION: string =
   "Hello? Are you eating? You sound thin. Come home, I made soup, your father already ate your share.";
 
 // Regression guards for the current champion entry: the entry must stay
@@ -88,6 +103,11 @@ function gate(entry: string): void {
   const chars: number = entry.length;
   if (entry.trim().length === 0) {
     throw new Error("gate fail: entry is blank");
+  }
+  if (entry !== CHAMPION) {
+    throw new Error(
+      "gate fail: entry is not the tournament champion line (byte-exact)",
+    );
   }
   if (entry.includes("\n") || entry.includes("\r")) {
     throw new Error("gate fail: entry must be a single line");

@@ -18,6 +18,8 @@ Entry for the make.fun competition [Your Mom's Most Repeated Line](https://make.
 
 ## Run
 
+Requires Node ≥ 22.18 — `node main.ts` runs the TypeScript entry directly (the grader runs Node 22.23.4; the kit harness ships Node v26.13.1). On Node 22.6–22.17 run it as `node --experimental-strip-types main.ts`; earlier Node versions refuse `.ts` files (`ERR_UNKNOWN_FILE_EXTENSION`).
+
 ```sh
 node main.ts            # writes entry.txt to $MAKEFUN_OUTPUT_DIR (default /output)
 ```
